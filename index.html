@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="エンジニア・デザイナー向けの求人サイト。条件検索で理想の仕事を見つけよう。" />
+  <title>シゴトバ - エンジニア・デザイナー向け求人サイト</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark">SB</span>
+        <span class="logo-text">シゴトバ</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#jobs">求人を探す</a>
+        <a href="#features">特長</a>
+        <a href="#about">サイトについて</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#post">求人を掲載する</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>あなたらしく働ける、<br />次の<span class="accent">シゴトバ</span>へ。</h1>
+        <p class="hero-lead">エンジニア・デザイナー・PM 向けの厳選求人を毎日更新。<br />リモート、副業、フルタイム、自分に合う働き方が見つかります。</p>
+        <form id="hero-search" class="hero-search" role="search" autocomplete="off">
+          <div class="field">
+            <label for="q">キーワード</label>
+            <input type="search" id="q" name="q" placeholder="例: React, Go, デザイナー" />
+          </div>
+          <div class="field">
+            <label for="location">勤務地</label>
+            <select id="location" name="location">
+              <option value="">すべて</option>
+              <option value="東京">東京</option>
+              <option value="大阪">大阪</option>
+              <option value="福岡">福岡</option>
+              <option value="札幌">札幌</option>
+              <option value="リモート">フルリモート</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="employment">雇用形態</label>
+            <select id="employment" name="employment">
+              <option value="">すべて</option>
+              <option value="正社員">正社員</option>
+              <option value="契約社員">契約社員</option>
+              <option value="業務委託">業務委託</option>
+              <option value="副業">副業</option>
+              <option value="インターン">インターン</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">検索</button>
+        </form>
+        <div class="hero-stats">
+          <div><strong id="stat-total">0</strong><span>掲載求人</span></div>
+          <div><strong id="stat-companies">0</strong><span>掲載企業</span></div>
+          <div><strong>24h</strong><span>更新頻度</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jobs" class="jobs-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>求人一覧</h2>
+          <div class="sort-controls">
+            <label for="sort">並び替え</label>
+            <select id="sort">
+              <option value="new">新着順</option>
+              <option value="salary-desc">給与が高い順</option>
+              <option value="salary-asc">給与が低い順</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="jobs-layout">
+          <aside class="filters" aria-label="絞り込み">
+            <div class="filter-group">
+              <h3>職種</h3>
+              <ul id="filter-categories" class="chip-list"></ul>
+            </div>
+            <div class="filter-group">
+              <h3>働き方</h3>
+              <ul id="filter-tags" class="chip-list"></ul>
+            </div>
+            <div class="filter-group">
+              <h3>想定年収</h3>
+              <div class="salary-range">
+                <input type="range" id="min-salary" min="0" max="2000" step="50" value="0" />
+                <output id="min-salary-out">0万円〜</output>
+              </div>
+            </div>
+            <button type="button" id="reset-filters" class="btn btn-ghost btn-sm">フィルタをリセット</button>
+          </aside>
+
+          <div class="jobs-main">
+            <p class="results-count"><span id="result-count">0</span>件の求人</p>
+            <ul id="job-list" class="job-list"></ul>
+            <p id="empty-state" class="empty-state" hidden>条件に合う求人が見つかりませんでした。条件を変えて再検索してみてください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <h2>シゴトバが選ばれる理由</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">★</div>
+            <h3>厳選された求人</h3>
+            <p>エディタが内容を確認した求人だけを掲載。怪しい案件はありません。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⌘</div>
+            <h3>条件で素早く検索</h3>
+            <p>キーワード、勤務地、年収、働き方など、欲しい条件で一瞬で絞り込み。</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">◎</div>
+            <h3>スカウト機能</h3>
+            <p>プロフィールを登録するだけで、企業からのスカウトが届きます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="post" class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>採用担当の方へ</h2>
+          <p>シゴトバでは、初回掲載料 0 円から始められるプランをご用意しています。</p>
+        </div>
+        <a href="mailto:hire@shigotoba.example" class="btn btn-primary">求人掲載を相談する</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo"><span class="logo-mark">SB</span><span class="logo-text">シゴトバ</span></p>
+        <p class="muted">© <span id="year"></span> Shigotoba. デモ用の架空求人サイトです。</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#jobs">求人を探す</a></li>
+        <li><a href="#post">求人を掲載する</a></li>
+        <li><a href="#features">特長</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 詳細モーダル -->
+  <div id="job-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="document">
+      <button class="modal-close" data-close aria-label="閉じる">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="jobs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
